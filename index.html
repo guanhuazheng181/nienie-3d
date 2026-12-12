@@ -66,9 +66,13 @@ header{white-space:nowrap}
 #sound,#random{padding:0;min-width:0;aspect-ratio:1}
 @media(max-width:540px){.actions{gap:7px}.tools{row-gap:10px}.tools svg{width:20px}}
 @media(max-width:460px){.actions{flex-basis:100%}}
+#language,#download{font:bold 14px system-ui;color:inherit;height:39px;padding:6px 10px;border:2px solid #eed9bf;background:#fffdf8;border-radius:20px;cursor:pointer}#hint{text-align:center}
+@media(max-width:550px){#language,#download{font-size:12px;padding:5px;height:36px}#edition{display:none}strong{font-size:19px;gap:3px}#name{font-size:19px}#state{font-size:11px}#state i{width:6px}header{gap:5px}}
+@media(max-width:360px){strong svg{display:none}.tools button{padding:0 7px;font-size:12px}}
+@media(max-height:520px) and (orientation:landscape){header{pointer-events:none}#language,#download{pointer-events:auto}}
 </style>
-<div id="halo"></div><main><header><strong><svg style="width:44px;height:42px" viewBox="0 0 48 44"><path fill="#ffb442" d="M3 28Q3 17 13 12Q11 3 21 9Q28 0 29 10Q44 13 45 28C46 44 1 44 3 28Z"/><path d="M15 23v3m17-3v3m-12 1q4 6 8 0" stroke-width="3"/><path stroke="#ff7d49" d="M9 29h4m22 0h4" stroke-width="4"/></svg>捏捏乐<small id="edition">3D</small></strong>
-</header>
+<div id="halo"></div><main><header><strong><svg style="width:44px;height:42px" viewBox="0 0 48 44"><path fill="#ffb442" d="M3 28Q3 17 13 12Q11 3 21 9Q28 0 29 10Q44 13 45 28C46 44 1 44 3 28Z"/><path d="M15 23v3m17-3v3m-12 1q4 6 8 0" stroke-width="3"/><path stroke="#ff7d49" d="M9 29h4m22 0h4" stroke-width="4"/></svg><span id="brandText">捏捏乐</span><small id="edition">3D</small></strong>
+<a id="download" href="./index.html" download="nienie-3d.html"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><select id="language" aria-label="Language"><option value="zh">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select></header>
 <div id="stage"><canvas id="toy" width="1200" height="1200" tabindex="0" aria-label="连续点击或长按破壳，松手回弹"></canvas>
 </div>
 <h1><span id="name"></span><small id="state"></small></h1><p id="hint"></p><div class="tools"><button class="pick" id="shell"></button><button class="pick" id="filling"></button><button id="random" aria-label="随机搭配" title="随机搭配"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.6" d="M8 8h0M16 8h0M12 12h0M8 16h0M16 16h0"/></svg></button><div class="actions"><button id="sound" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="wave" d="M16 9q3 3 0 6M19 5q6 7 0 14"/></svg></button>
@@ -171,7 +175,7 @@ function textures(){
 }
 function pick(isShell){
  let m=$('menu'),section=m.querySelector('section');section.replaceChildren()
- m.querySelector('h2').textContent=isShell?'选一层硬壳':'选一颗软芯'
+ m.querySelector('h2').textContent=isShell?words[2]:words[3]
  ;(isShell?shells:cores).forEach(([name,color,info],i)=>{
  let b=document.createElement('button');b.innerHTML='<i style="--tone:'+color+'"></i>'+name+'<span>'+info+'</span>';b.setAttribute('aria-pressed',i===(isShell?H:F))
  b.onclick=()=>{m.close();if(isShell){t.h=i;choose(k,true)}else{t.f=i;choose(k)}};section.append(b)})
@@ -300,6 +304,32 @@ function art(k,soft,closed=false,thumb=false){
  }
  return a
 }
+const localeData={
+zh:['捏捏乐','重新裹壳','选一层硬壳','选一颗软芯','耐久','按住拖一拖，松手看它弹回来','咔嚓！外壳要爆开啦','最后一下，捏爆它！','再点 # 次，或按住慢慢捏','声音','随机搭配','关闭','下载','连续点击或长按破壳，松手回弹',names.slice(),[...shells,...cores].map(a=>[a[0],a[2]])],
+en:['Squish','Recoat','Choose a shell','Choose a filling','Shell','Drag and let go to see it bounce!','Here it goes!','One more tap!','# taps left, or press and hold','Sound','Shuffle','Close','Download','Tap or hold to crack the shell',['Sunny Chick','Peach Bunny','Kiwi Frog','Taro Kitty','Sugar Calico','Toffee Pup','Cloud Lamb','Maple Panda'],[['Eggshell','A crisp snap'],['Ice','Hard and crunchy'],['Wafer','Flaky layers'],['Candy','A shower of sprinkles'],['Mochi','Slow and stretchy'],['Jelly','A bouncy wobble'],['Cream','Smooth and soft'],['Cotton','Squash it flat']]],
+ja:['ぷにっと','殻を戻す','殻を選ぶ','中身を選ぶ','強度','引っぱって離すと、ぷるぷる！','パリッ！','あと1回！','あと#回タップ、または長押し','サウンド','おまかせ','閉じる','ダウンロード','タップか長押しで殻を割る',['たまごひよこ','ももうさぎ','ぶどうかえる','おいもねこ','ミルク三毛','キャラメル犬','雲のひつじ','レッサーパンダ'],[['卵の殻','パリッと割れる'],['氷','硬くてシャリシャリ'],['ウエハース','サクサクの層'],['キャンディ','カラフルにはじける'],['おもち','もちっと伸びる'],['ゼリー','ぷるぷる揺れる'],['クリーム','なめらかで柔らかい'],['わた','ふわっと戻る']]],
+ko:['말랑이','껍질 복원','껍질 고르기','속 고르기','강도','쭉 당겼다 놓으면 탱글탱글!','와작! 터진다!','한 번만 더!','#번 더 누르거나 꾹 눌러 주세요','소리','무작위','닫기','다운로드','누르거나 길게 눌러 껍질을 깨 보세요',['노른자 병아리','복숭아 토끼','청포도 개구리','보라냥이','밀크 삼색이','캐러멜 강아지','구름 양','단풍 레서판다'],[['달걀껍질','바삭하게 톡'],['얼음','단단하고 시원하게'],['웨하스','겹겹이 바삭하게'],['사탕','알록달록 팡팡'],['찹쌀떡','쫀득하게 쭉'],['젤리','탱글탱글 흔들려요'],['크림','부드러운 탄력'],['솜','폭신하게 돌아와요']]]
+}
+const params=new URLSearchParams(location.search)
+let language=params.get('lang')||navigator.language.slice(0,2)
+if(!Object.hasOwn(localeData,language))language='zh'
+let words=localeData[language]
+function translate(){
+ words=localeData[language];document.documentElement.lang=language==='zh'?'zh-CN':language
+ document.title=words[0]+' 3D';$('brandText').textContent=words[0];$('reset').lastChild.textContent=words[1]
+ ;['sound','random','close','download','toy'].forEach((id,i)=>{$(id).title=words[9+i];$(id).setAttribute('aria-label',words[9+i])})
+ $('language').value=language
+ names.splice(0,8,...words[14]);[...shells,...cores].forEach((a,i)=>{a[0]=words[15][i][0];a[2]=words[15][i][1]})
+}
+translate()
+$('language').onchange=e=>{
+ language=e.target.value;translate()
+ toys.forEach(({b},i)=>{b.title=names[i];b.setAttribute('aria-label',names[i])})
+ textures();label()
+ if(location.protocol==='https:'){let u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u)}
+}
+if(location.protocol==='file:')$('download').hidden=true
+
 let toys=names.map((n,k)=>{
  let b=document.createElement('button'),a=document.createElement('canvas')
  a.width=a.height=240;a.getContext('2d').drawImage(art(k,false,false,true),0,-5,240,240);b.append(a);b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>choose(k);document.querySelector('nav').append(b)
@@ -315,12 +345,12 @@ function label(){
  if(t.broken)tag.textContent=cores[F][0]
  else{
  if(tag.children.length!==1||tag.lastChild.childNodes.length!==durability[H]){
- tag.innerHTML='耐久<b>'+('<i></i>'.repeat(durability[H]))+'</b>'
+ tag.innerHTML=words[4]+'<b>'+('<i></i>'.repeat(durability[H]))+'</b>'
  }
  tag.querySelectorAll('i').forEach((bar,i)=>bar.className=i>=left?'empty':left===1?'last':'')
  }
- tag.setAttribute('aria-label',t.broken?cores[F][0]:'外壳剩余耐久 '+left+' / '+durability[H])
- $('hint').textContent=t.broken?'按住拖一拖，松手看它弹回来':left===0?'咔嚓！外壳要爆开啦':left===1?'最后一下，捏爆它！':(t.dents.length?'再点 ':'点 ')+left+' 次捏爆，或按住慢慢捏'
+ tag.setAttribute('aria-label',t.broken?cores[F][0]:words[4]+' '+left+' / '+durability[H])
+ $('hint').textContent=t.broken?words[5]:left===0?words[6]:left===1?words[7]:words[8].replace('#',left)
 }
 function dent(a,b){
  if(t.broken||finishAt)return
@@ -731,7 +761,7 @@ function fireworks(){
  }
 }
 
-choose(0)
+choose(/^[0-7]$/.test(params.get('pet'))?Number(params.get('pet')):0)
 function squish(vol){let a=[[.595,.29],[1.74,.32],[3.47,.28],[7.29,.36]][Math.floor(rand()*4)];play(1,...a,vol*[.9,.93,.52,.43][F],[.79,1,.84,.71][F]+rand()*.14)}
 function press(a,b){
  if(hold||finishAt)return;unlock();hold=true;x=a;y=b;travel=0;dx=dy=0
