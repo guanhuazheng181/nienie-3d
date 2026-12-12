@@ -1,22 +1,25 @@
 <div align="center">
 
+[简体中文](./README.md) · [English](./README.en.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md)
+
 # 捏捏乐 3D
 
-**一款打开浏览器就能玩的解压玩具。捏碎脆壳，爽在最后那声「咔嚓」。拉开软芯，松手感受它 Q 弹的余劲。**
+**捏碎脆壳，听最后一声「咔嚓」。拉开软芯，松手看它 Q 弹地晃回来。**
 
-[下载单文件版](./index.html?raw=1)　·　[第一次怎么玩](#第一次怎么玩)　·　[挑一个手感](#挑一个手感)
+[▶ 立即开玩](https://guanhuazheng181.github.io/nienie-3d/?lang=zh)　·　[↓ 下载离线版](https://github.com/guanhuazheng181/nienie-3d/releases/download/v1.1.0/nienie-3d.html)
 
-<img src="./demo.gif" width="760" alt="脆壳逐渐裂开，碎片翻飞，软芯拉伸后左右回弹">
-
-**8 只小动物　×　4 种硬壳　×　4 种软芯　＝　128 种搭配**
+<a href="https://guanhuazheng181.github.io/nienie-3d/?lang=zh"><img src="./demo.gif?v=110" width="800" alt="捏捏乐 3D"></a>
 
 </div>
 
+**8 只小动物 × 4 种硬壳 × 4 种软芯 ＝ 128 种搭配**
+
+
 ## 第一次怎么玩
 
-1. 下载 [index.html](./index.html?raw=1)，用浏览器打开。手机用手指，电脑用鼠标或空格键。
+1. 点「立即开玩」进入游戏。手机用手指，电脑用鼠标或空格键。
 2. 点一下，裂纹从指尖开始蔓延。慢慢点，看着壳缝一点点撑开，也可以一直按住，等它整颗爆开。
-3. 捏住软芯往旁边拉，突然松手。它会弹过头，再左右晃几下。想再听一次碎裂声，点「重新裹壳」。
+3. 捏住软芯一角往斜对面快速拉，突然松手。它会弹过头，再左右晃几下。想再听一次碎裂声，点「重新裹壳」。
 
 没有倒计时，也不用刷分。切换动物时，上一只的裂纹会留在原处。整个游戏装在一个 HTML 文件里，断网也能玩。
 
@@ -44,4 +47,3 @@
 - [tiddles451 — squelching](https://freesound.org/s/547446/)
 - [ReflektWave — Steps on ice](https://freesound.org/s/843071/)
 - [cognito perceptu — dry crackle](https://freesound.org/s/723851/)
-
